@@ -1,0 +1,10 @@
+CREATE TABLE searchSessions (
+    searchKey VARCHAR(50) PRIMARY KEY,
+    reId VARCHAR(10) NOT NULL REFERENCES tenants(reId) ON DELETE CASCADE,
+    entityType VARCHAR(15) NOT NULL
+        CHECK (entityType IN ('INDIVIDUAL', 'LEGAL_ENTITY')),
+    expiresAt TIMESTAMP WITH TIME ZONE NOT NULL,
+    createdAt TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idxSearchSessionsTenant ON searchSessions(reId, expiresAt);

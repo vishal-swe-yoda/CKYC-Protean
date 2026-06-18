@@ -1,0 +1,21 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Local secrets and certificate material
+.env
+.local/
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+*.pdf
+/api/gateway
